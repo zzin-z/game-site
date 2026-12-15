@@ -1,0 +1,12 @@
+# robots.txt — 게임덱
+User-agent: *
+Allow: /
+
+# 광고 크롤러(Google AdSense) 허용
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://gamedeck.kr/sitemap.xml

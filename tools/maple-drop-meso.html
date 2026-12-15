@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메이플 재획·드메 효율 계산기 | 2시간 사냥 예상 메소·조각 계산</title>
+<meta name="description" content="장신구 드롭률·메획 %와 재획비, 홀리 심볼, 챌린저스 사파이어 티어(+20%)를 켜고 끄면 2시간 재획 예상 메소와 솔 에르다 조각 개수를 바로 계산합니다. 한 줄 더 붙일 때의 가치도 확인.">
+<meta name="keywords" content="메이플 재획 계산기, 드메 계산기, 메획 아획 계산, 솔 에르다 조각, 챌린저스 월드 사파이어, 재획비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gamedeck.kr/tools/maple-drop-meso.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="게임덱">
+<meta property="og:title" content="메이플 재획·드메 효율 계산기">
+<meta property="og:description" content="드메 세팅 바꾸면 2시간 재획 수익이 얼마나 달라질까? 메소·조각까지 실시간 계산.">
+<meta property="og:url" content="https://gamedeck.kr/tools/maple-drop-meso.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "메이플 재획·드메 효율 계산기",
+  "url": "https://gamedeck.kr/tools/maple-drop-meso.html",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "메이플스토리 드메 세팅과 버프 조합으로 2시간 재획 예상 메소·솔 에르다 조각 개수를 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      게임덱
+      <span class="brand-sub">게임 계산기·공략 허브</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ 메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="maple-drop-meso.html" aria-current="page">메이플 재획 계산기</a></li>
+        <li><a href="steam-indie-roi.html">스팀 수익 계산기</a></li>
+        <li><a href="../guides/index.html">공략</a></li>
+        <li><a href="../about.html">소개</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap calc-intro">
+    <p class="tiny muted"><a href="../index.html">홈</a> › 도구 › 메이플 재획 계산기</p>
+    <h1>메이플 재획 · 드메 효율 계산기</h1>
+    <p class="hero-lead">
+      장비 잠재와 버프를 그대로 넣으면 <strong>총 메획 배율, 최종 아획, 메소 주머니 확률</strong>이
+      계산되고, 사냥 조건까지 반영해 <strong>재획 시간만큼의 예상 메소와 솔 에르다 조각</strong>을 보여 줍니다.
+      챌린저스 월드 시즌5 사파이어 티어(+20%)처럼 이벤트 버프도 토글로 넣을 수 있습니다.
+    </p>
+    <div class="hero-meta">
+      <span>기준일 2026.12.16</span>
+      <span>· 시즌5 월드 버프 · 2026.04.16 상시 드롭률 개편 반영</span>
+    </div>
+    <div class="btn-row mt-2">
+      <a class="btn btn-sm btn-ghost" href="#result">결과 칸 바로 보기 ↓</a>
+      <a class="btn btn-sm btn-ghost" href="#detail">계산 방식 설명 ↓</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">광고 영역 — AdSense 승인 후 코드 삽입</div>
+  </div>
+
+  <div class="wrap">
+    <form id="maple-form" class="calc-layout" novalidate>
+      <!-- 왼쪽: 입력 -->
+      <div>
+        <section class="panel" aria-labelledby="p1">
+          <h2 class="panel-title" id="p1"><span class="step">1</span> 내 장비 잠재</h2>
+
+          <div class="field">
+            <label class="field-label" for="equipMeso">
+              <span>장비 메획 (장신구 메소 획득량)</span>
+              <span class="hint">한도 100% · 20% 한 줄</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="equipMeso" min="0" max="100" step="5" value="100" aria-describedby="equipMesoNote">
+              <span class="range-value" id="equipMesoOut">100%</span>
+            </div>
+            <p class="field-note" id="equipMesoNote">펜던트·얼굴·눈·귀고리·반지 등 장신구 잠재의 메획 합계. 100%를 넘겨도 100%까지만 적용됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="equipDrop">
+              <span>장비 아획 (아이템 드롭률)</span>
+              <span class="hint">한도 200% · 20% 한 줄</span>
+            </label>
+            <div class="input-row">
+              <input type="range" id="equipDrop" min="0" max="200" step="5" value="100" aria-describedby="equipDropNote">
+              <span class="range-value" id="equipDropOut">100%</span>
+            </div>
+            <p class="field-note" id="equipDropNote">장비 잠재로 맞춘 드롭률. 여기에 어빌리티·스킬·비약이 더해져 ‘표시 아획’이 됩니다.</p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="abilityMeso"><span>어빌리티 메획</span><span class="hint">최대 20%</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="abilityMeso" min="0" max="20" step="1" value="15" inputmode="numeric">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="abilityDrop"><span>어빌리티 아획</span><span class="hint">최대 20%</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="abilityDrop" min="0" max="20" step="1" value="15" inputmode="numeric">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="p2">
+          <h2 class="panel-title" id="p2"><span class="step">2</span> 켜고 끄는 버프</h2>
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input type="checkbox" id="mesoPotion" checked>
+              <span class="toggle-body">
+                <span class="toggle-title">재물 획득의 비약</span>
+                <span class="toggle-sub">아획 +20% · 메획 ×1.2 (곱연산)</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="holysym" checked>
+              <span class="toggle-body">
+                <span class="toggle-title">쓸만한 홀리 심볼 30레벨</span>
+                <span class="toggle-sub">아획 +24%</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="baseDrop24" checked>
+              <span class="toggle-body">
+                <span class="toggle-title">상시 드롭률 +24%</span>
+                <span class="toggle-sub">2026.04.16 이후 기본 적용 · 상한과 별개</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="challengerBuff" checked>
+              <span class="toggle-body">
+                <span class="toggle-title">챌린저스 사파이어 이상</span>
+                <span class="toggle-sub">메획·아획 각 +20% (시즌5 4만 점)</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="unionWealth">
+              <span class="toggle-body">
+                <span class="toggle-title">유니온의 부</span>
+                <span class="toggle-sub">메획 +50% · 소모품 한도 100% 공유</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="unionLuck">
+              <span class="toggle-body">
+                <span class="toggle-title">유니온의 행운</span>
+                <span class="toggle-sub">아획 +50% · 소모품 한도 100% 공유</span>
+              </span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="artifact">
+              <span class="toggle-body">
+                <span class="toggle-title">유니온 아티팩트 10레벨</span>
+                <span class="toggle-sub">메획·아획 각 +12% (본서버)</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-note mt-2">
+            상시 +24%는 다른 드롭률과 별개로 <em>더해지는</em> 값입니다. 반대로 챌린저스 월드 버프는
+            시즌5 기간에만 적용되니, 본서버 계산이라면 꺼 주세요.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="p3">
+          <h2 class="panel-title" id="p3"><span class="step">3</span> 사냥 조건</h2>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="killsPerHour"><span>시간당 처치 마릿수</span><span class="hint">동선에 따라 크게 달라짐</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="killsPerHour" min="0" max="30000" step="100" value="5000" inputmode="numeric">
+                <span class="input-suffix">마리</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="hours"><span>사냥 시간</span><span class="hint">재획 = 2시간</span></label>
+              <select class="select" id="hours">
+                <option value="1">1시간</option>
+                <option value="2" selected>2시간 (1재획)</option>
+                <option value="3">3시간</option>
+                <option value="4">4시간</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="baseMeso"><span>몬스터 1마리 기본 메소</span><span class="hint">메획 0% 기준</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="baseMeso" min="0" max="200000" step="100" value="2500" inputmode="numeric">
+                <span class="input-suffix">메소</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="baseFragmentRate"><span>조각 기본 드롭률</span><span class="hint">아획 0% 기준</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="baseFragmentRate" min="0" max="5" step="0.01" value="0.04" inputmode="decimal">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="fragmentPrice"><span>솔 에르다 조각 시세</span><span class="hint">서버 시세로 수정</span></label>
+            <div class="input-row">
+              <input class="input" type="number" id="fragmentPrice" min="0" max="100000000" step="10000" value="5300000" inputmode="numeric">
+              <span class="input-suffix">메소</span>
+            </div>
+            <p class="field-note">기본값 530만 메소 — 2026.12.15 스카니아 중앙값(약 533만) 기준. 시세는 매일 움직입니다.</p>
+          </div>
+
+          <div class="btn-row mt-1">
+            <button class="btn btn-sm" type="button" data-preset="none">효과 0%</button>
+            <button class="btn btn-sm" type="button" data-preset="drme5">드메 5부위</button>
+            <button class="btn btn-sm" type="button" data-preset="challenger">챌섭 사파이어</button>
+            <button class="btn btn-sm" type="button" data-preset="full">풀드메 + 유니온</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 오른쪽: 결과 -->
+      <aside class="calc-result" id="result" aria-live="polite">
+        <div class="result-hero">
+          <span class="label">예상 총수익 (메소 환산)</span>
+          <p class="big" id="totalMeso">–</p>
+          <p class="sub" id="totalMesoSub">–</p>
+
+          <div class="stat-grid">
+            <div class="stat hl">
+              <span class="k">총 메획 배율</span>
+              <span class="v" id="mesoMult">–</span>
+            </div>
+            <div class="stat hl">
+              <span class="k">기본 대비 메획 증가</span>
+              <span class="v" id="mesoIncrease">–</span>
+            </div>
+            <div class="stat hl2">
+              <span class="k">표시 아획</span>
+              <span class="v" id="displayDrop">–</span>
+            </div>
+            <div class="stat hl2">
+              <span class="k">최종 아획 (상시 포함)</span>
+              <span class="v" id="totalDrop">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">메소 주머니 확률</span>
+              <span class="v" id="pouchChance">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">예상 조각</span>
+              <span class="v" id="fragCount">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">시간당 수익</span>
+              <span class="v" id="perHour">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">드메 효과(기본 대비)</span>
+              <span class="v" id="gainVsBaseline">–</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1rem">
+          <h2 class="panel-title"><span class="step">＋</span> 한 줄 더의 가치</h2>
+          <div class="stat-grid" style="margin-top:0">
+            <div class="stat">
+              <span class="k">메획 20% 한 줄 추가</span>
+              <span class="v" id="mesoLineGain">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">아획 20% 한 줄 추가</span>
+              <span class="v" id="dropLineGain">–</span>
+            </div>
+          </div>
+          <p class="field-note mt-1">같은 사냥 조건에서 장비 한 줄을 더 맞췄을 때 늘어나는 총수익입니다. 이미 한도면 0으로 표시됩니다.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title"><span class="step">!</span> 확인할 점</h2>
+          <div id="mapleWarnings"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" data-copy-target="#mapleCopy">결과 복사</button>
+          <button class="btn btn-ghost" type="button" onclick="window.print()">인쇄</button>
+        </div>
+        <pre id="mapleCopy" class="sr-only" aria-hidden="true"></pre>
+      </aside>
+    </form>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">광고 영역 — AdSense 승인 후 코드 삽입</div>
+  </div>
+
+  <div class="wrap-narrow">
+    <section class="prose" aria-labelledby="detail">
+      <h2 id="detail">계산 내역 전체 보기</h2>
+      <p>결과 숫자가 어디서 나왔는지 항목별로 확인할 수 있습니다. 위에서 값을 바꾸면 이 표도 같이 바뀝니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>메획 계산</caption>
+          <thead>
+            <tr><th>항목</th><th class="num">값</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>장비 메획</td><td class="num" id="rowMesoEquip">–</td><td>장신구 잠재 합계 (한도 100%)</td></tr>
+            <tr><td>소모품 메획</td><td class="num" id="rowMesoConsum">–</td><td>유니온의 부 등 (한도 100%)</td></tr>
+            <tr><td>기타 메획</td><td class="num" id="rowMesoOther">–</td><td>어빌리티·아티팩트·챌섭 버프</td></tr>
+            <tr><td>합산 (기본 100% 포함)</td><td class="num" id="rowMesoSum">–</td><td>재획비 적용 전</td></tr>
+            <tr><td>최종 메획 배율</td><td class="num" id="rowMesoMult">–</td><td>재획비 ×1.2 반영, 전체 상한 400%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table>
+          <caption>아획 계산</caption>
+          <thead>
+            <tr><th>항목</th><th class="num">값</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>장비 아획</td><td class="num" id="rowDropEquip">–</td><td>장신구 잠재 합계 (한도 200%)</td></tr>
+            <tr><td>소모품 아획</td><td class="num" id="rowDropConsum">–</td><td>유니온의 행운 등 (한도 100%)</td></tr>
+            <tr><td>기타 아획</td><td class="num" id="rowDropOther">–</td><td>어빌리티·쓸심·아티팩트·챌섭 버프</td></tr>
+            <tr><td>표시 아획</td><td class="num" id="rowDropDisplay">–</td><td>스탯창에 보이는 값 (재획비 +20% 포함)</td></tr>
+            <tr><td>상시 드롭률</td><td class="num" id="rowDropBonus">–</td><td>2026.04.16 이후 별도 가산</td></tr>
+            <tr><td>최종 아획</td><td class="num" id="rowDropTotal">–</td><td>주머니·조각 확률에 적용되는 값</td></tr>
+            <tr><td>조각 드롭 배율</td><td class="num" id="rowFragMult">–</td><td>조각은 표시 아획의 50%만 반영</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap mt-2">
+        <table>
+          <caption>사냥 결과</caption>
+          <thead>
+            <tr><th>항목</th><th class="num">값</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>총 처치</td><td class="num" id="rowKills">–</td><td>시간당 마릿수 × 사냥 시간</td></tr>
+            <tr><td>예상 메소</td><td class="num" id="rowMeso">–</td><td>처치 × 주머니 확률 × 기본 메소 × 메획 배율</td></tr>
+            <tr><td>예상 조각</td><td class="num" id="rowFrag">–</td><td>처치 × 기본 드롭률 × 조각 배율</td></tr>
+            <tr><td>조각 메소 환산</td><td class="num" id="rowFragMeso">–</td><td>조각 × 입력한 시세</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>계산식과 근거</h2>
+      <p>이 계산기는 다음 순서로 값을 구합니다.</p>
+      <ol>
+        <li><strong>메획</strong> = (기본 100% + 장비[최대 100%] + 소모품[최대 100%] + 기타) × 재획비 1.2 → 전체 상한 400%</li>
+        <li><strong>표시 아획</strong> = 장비[최대 200%] + 소모품[최대 100%] + 기타(어빌·쓸심·이벤트) + 재획비 20%</li>
+        <li><strong>최종 아획</strong> = 표시 아획 + 상시 24% (상한·아이템별 축소와 별개로 더해짐)</li>
+        <li><strong>메소 주머니 확률</strong> = 60% × (1 + 최종 아획) → 최대 100%</li>
+        <li><strong>조각 배율</strong> = 1 + 표시 아획 × 0.5 + 상시 24% (조각은 표시 아획의 절반만 반영)</li>
+        <li><strong>메소</strong> = 처치 마릿수 × 주머니 확률 × 기본 메소 × 메획 배율</li>
+        <li><strong>조각</strong> = 처치 마릿수 × 조각 기본 드롭률 × 조각 배율</li>
+      </ol>
+      <p>
+        근거는 넥슨 메이플스토리 공식 특수 스탯 안내(2026.04.16 드롭률 개편), 스킬·아이템 툴팁,
+        그리고 커뮤니티에서 반복 검증된 수치입니다. 특히 <strong>재획비의 메획만 곱연산</strong>이라는 점,
+        <strong>아이템 드롭률 잠재 200% 한도와 소모품 100% 한도가 따로</strong>라는 점이 자주 틀리는 부분입니다.
+      </p>
+
+      <div class="note">
+        <strong>주의:</strong> 이 계산기는 메소 주머니가 <em>60%</em> 기본 확률로 떨어진다는 모델을 씁니다.
+        특수 콘텐츠·이벤트 몬스터는 규칙이 다를 수 있고, 파티 사냥·레벨 차이·맵 별 젠 구조는 반영하지 않습니다.
+        절대 금액보다 <strong>세팅 간 차이</strong>를 비교하는 데 쓰세요.
+      </div>
+
+      <h2>이 계산기로 답할 수 있는 질문</h2>
+      <ul>
+        <li>메획 100%를 이미 맞췄는데, 재획비를 빼면 2시간에 얼마나 줄어들까?</li>
+        <li>아획 67%와 200%는 주머니·조각에서 각각 얼마나 차이 날까?</li>
+        <li>챌린저스 시즌5 사파이어(+20%)가 본서버 세팅 대비 얼마를 더 벌게 해 주나?</li>
+        <li>드메 한 줄을 34억에 사면, 지금 내 사냥 속도로 몇 시간이면 회수되나?</li>
+        <li>유니온의 부와 재획비를 같이 쓰면 한도에 걸려서 버리는 값은 없나?</li>
+      </ul>
+      <p>
+        마지막 질문은 <a href="../guides/maple-bishop-farming.html">비숍 드메 5부위 세팅 글</a>에서 실제
+        시세와 함께 더 자세히 다뤘습니다. 시즌 일정·티어 보상은
+        <a href="../guides/maple-challengers-s5.html">챌린저스 시즌5 총정리</a>를 보세요.
+      </p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>장비 메획을 120%로 입력하면 왜 100%만 반영되나요?</summary>
+          <p>장비 잠재로 얻는 메획은 100%가 한도입니다. 한도를 넘는 옵션은 게임에서도 적용되지 않기 때문에 계산기에서도 잘라 냅니다. 대신 어빌리티·아티팩트·비약에서 오는 메획은 장비 한도와 별개로 더해집니다.</p>
+        </details>
+        <details>
+          <summary>재획비 메획이 왜 +20%가 아니라 ×1.2인가요?</summary>
+          <p>재물 획득의 비약은 메획만 곱연산으로 적용된다고 안내되어 있습니다. 그래서 메획 합계가 200%일 때 재획비를 쓰면 220%가 아니라 240%가 됩니다. 아획 쪽은 반대로 +20% 가산입니다.</p>
+        </details>
+        <details>
+          <summary>조각이 아획 200%에서 3배로 늘지 않는 이유는?</summary>
+          <p>솔 에르다 조각·코어 젬스톤처럼 일부 아이템은 표시 아획의 50%만 반영됩니다. 아획 200%라면 조각 배율은 약 2배(정확히는 1+1.0+0.24)이고, 여기에 상시 24%가 더해집니다.</p>
+        </details>
+        <details>
+          <summary>기본 메소 2,500과 조각 0.04%는 어디서 나온 값인가요?</summary>
+          <p>둘 다 커뮤니티 기록에서 역산한 출발점입니다. 30분 9,000마리·메획 20%당 약 450만 메소라는 기록으로 1마리 기본 메소를 약 2,500으로 잡았고, 조각은 30분 9,000마리에서 7개 수준이라는 기록으로 0.04%를 잡았습니다. 사냥터가 다르면 반드시 본인 기록으로 바꿔 주세요.</p>
+        </details>
+        <details>
+          <summary>모바일에서도 쓸 수 있나요?</summary>
+          <p>네. 슬라이더와 숫자 입력 모두 터치로 조작되고, 결과는 위에서부터 실시간으로 갱신됩니다. 표는 좌우로 밀어서 볼 수 있습니다.</p>
+        </details>
+      </div>
+
+      <div class="next-card">
+        <p><strong>다음 단계:</strong> 세팅 비용까지 따져 보려면 비숍 드메 5부위 글의 회수 기간 표를 같이 보세요.</p>
+        <a class="btn btn-sm" href="../guides/maple-bishop-farming.html">드메 5부위 세팅 보기 →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">G</span> 게임덱</a>
+        <p>메이플·스팀 인디까지, 감이 아니라 숫자로 판단하는 게임 생활 도구.</p>
+      </div>
+      <div class="footer-col">
+        <h3>도구</h3>
+        <ul>
+          <li><a href="maple-drop-meso.html">메이플 재획 계산기</a></li>
+          <li><a href="steam-indie-roi.html">스팀 수익 계산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보 처리방침</a></li>
+          <li><a href="../contact.html">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 게임덱.</span>
+      <span>메이플스토리는 ㈜넥슨의 상표이며, 이 사이트는 비공식 정보·계산 도구입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+<script src="../assets/maple-calc.js" defer></script>
+</body>
+</html>

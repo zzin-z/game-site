@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스팀 인디게임 수익·손익 계산기 | 수수료·환불·세금 후 실수령 원화</title>
+<meta name="description" content="판매가와 예상 판매량으로 스팀 수수료 30%, 환불률, 부가세, 원천징수를 뺀 실제 실수령 원화를 계산합니다. 개발비를 넣으면 본전까지 필요한 판매량과 손익도 바로 확인.">
+<meta name="keywords" content="스팀 수익 계산기, 인디게임 수익 계산, 스팀 수수료 30%, 스팀 환불, 게임 실수령, 인디게임 손익분기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gamedeck.kr/tools/steam-indie-roi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="게임덱">
+<meta property="og:title" content="스팀 인디게임 수익·손익 계산기">
+<meta property="og:description" content="1만 장 팔면 진짜 얼마 남을까? 환불·부가세·수수료·원천징수 후 실수령액 계산.">
+<meta property="og:url" content="https://gamedeck.kr/tools/steam-indie-roi.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "스팀 인디게임 수익·손익 계산기",
+  "url": "https://gamedeck.kr/tools/steam-indie-roi.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "스팀 판매가·판매량·환불률·부가세·수수료·원청징수·환율로 개발자 실수령액과 본전 판매량을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      게임덱
+      <span class="brand-sub">게임 계산기·공략 허브</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ 메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="maple-drop-meso.html">메이플 재획 계산기</a></li>
+        <li><a href="steam-indie-roi.html" aria-current="page">스팀 수익 계산기</a></li>
+        <li><a href="../guides/index.html">공략</a></li>
+        <li><a href="../about.html">소개</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap calc-intro">
+    <p class="tiny muted"><a href="../index.html">홈</a> › 도구 › 스팀 수익 계산기</p>
+    <h1>스팀 인디게임 수익 · 손익 계산기</h1>
+    <p class="hero-lead">
+      “$9.99짜리 게임이 1만 장 팔리면 얼마 남지?”의 답은 <strong>가격 × 판매량의 40~50%</strong> 정도입니다.
+      이 계산기는 환불 → 부가세 → 스팀 수수료 → 원천징수를 실제 정산 순서대로 빼서
+      <strong>통장에 들어오는 원화</strong>를 보여 주고, 개발비를 넣으면 <strong>본전 판매량</strong>까지 계산합니다.
+    </p>
+    <div class="hero-meta">
+      <span>기준일 2026.12.16</span>
+      <span>· 환율 1,344.4원/$ (2026.12.15 서울외환시장 15:30 기준가)</span>
+    </div>
+    <div class="btn-row mt-2">
+      <a class="btn btn-sm btn-ghost" href="#result">결과 칸 바로 보기 ↓</a>
+      <a class="btn btn-sm btn-ghost" href="#detail2">계산 방식 설명 ↓</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">광고 영역 — AdSense 승인 후 코드 삽입</div>
+  </div>
+
+  <div class="wrap">
+    <form id="steam-form" class="calc-layout" novalidate>
+      <div>
+        <section class="panel" aria-labelledby="s1">
+          <h2 class="panel-title" id="s1"><span class="step">1</span> 판매 계획</h2>
+
+          <div class="field">
+            <label class="field-label" for="price"><span>판매가 (USD)</span><span class="hint">부가세 포함 표시가</span></label>
+            <div class="input-row">
+              <input class="input" type="number" id="price" min="0.99" max="199" step="0.01" value="9.99" inputmode="decimal">
+              <span class="input-suffix">USD</span>
+            </div>
+            <div class="btn-row mt-1">
+              <button class="btn btn-sm" type="button" data-price="4.99">$4.99</button>
+              <button class="btn btn-sm" type="button" data-price="9.99">$9.99</button>
+              <button class="btn btn-sm" type="button" data-price="14.99">$14.99</button>
+              <button class="btn btn-sm" type="button" data-price="19.99">$19.99</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="units"><span>예상 판매량</span><span class="hint">누적 판매 수량</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="units" min="0" max="100000000" step="100" value="3000" inputmode="numeric">
+                <span class="input-suffix">장</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="discount"><span>평균 할인율</span><span class="hint">세일 포함 실제 평균</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="discount" min="0" max="95" step="1" value="15" inputmode="numeric">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-note">
+            평균 할인율은 “정가로 판 비중 + 세일가로 판 비중”을 섞은 값입니다. 출시 첫 주 10~15%,
+            시즌 세일 30~50%를 감안하면 15~25%가 현실적입니다.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="s2">
+          <h2 class="panel-title" id="s2"><span class="step">2</span> 차감 항목</h2>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="refund"><span>환불률</span><span class="hint">14일·2시간 이내</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="refund" min="0" max="80" step="0.5" value="8" inputmode="decimal">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="vat"><span>부가세(VAT)</span><span class="hint">가격에 포함된 세금</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="vat" min="0" max="30" step="0.5" value="10" inputmode="decimal">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="fee"><span>스팀 수수료</span><span class="hint">누적 매출 구간별</span></label>
+              <select class="select" id="fee">
+                <option value="30" selected>30% (누적 $10M까지)</option>
+                <option value="25">25% ($10M~$50M)</option>
+                <option value="20">20% ($50M 초과)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fx"><span>환율 (원/달러)</span><span class="hint">정산 시점 기준</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="fx" min="500" max="3000" step="0.1" value="1344.4" inputmode="decimal">
+                <span class="input-suffix">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="usShare"><span>미국 매출 비중</span><span class="hint">원천징수 대상</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="usShare" min="0" max="100" step="1" value="35" inputmode="numeric">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="wh"><span>원천징수율</span><span class="hint">한미 조약 10%</span></label>
+              <div class="input-row">
+                <input class="input" type="number" id="wh" min="0" max="30" step="1" value="10" inputmode="numeric">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-note">
+            원천징수는 <strong>미국에서 발생한 매출분에만</strong> 붙습니다. 세금 인터뷰(W-8BEN)를 하지 않으면
+            30%가 적용되니, 첫 정산 전에 꼭 처리하세요.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="s3">
+          <h2 class="panel-title" id="s3"><span class="step">3</span> 손익 (선택)</h2>
+          <div class="field">
+            <label class="field-label" for="devCost"><span>개발 · 마케팅 비용</span><span class="hint">만 원 단위</span></label>
+            <div class="input-row">
+              <input class="input" type="number" id="devCost" min="0" max="1000000" step="10" value="0" inputmode="numeric">
+              <span class="input-suffix">만 원</span>
+            </div>
+            <p class="field-note">
+              엔진·에셋·외주·번역·광고비를 합쳐 넣으세요. Steam Direct 등록비 $100은 계산기가 따로 반영합니다
+              (조정 매출 $1,000을 넘기면 환급).
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="calc-result" id="result" aria-live="polite">
+        <div class="result-hero">
+          <span class="label">개발자 실수령액 (등록비 반영)</span>
+          <p class="big" id="devKrw">–</p>
+          <p class="sub" id="devKrwSub">–</p>
+
+          <div class="stat-grid">
+            <div class="stat hl">
+              <span class="k">유지 1장당 실수령</span>
+              <span class="v" id="perUnit">–</span>
+            </div>
+            <div class="stat hl">
+              <span class="k">총 결제액 대비 차감률</span>
+              <span class="v" id="takeRate">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">손익 (개발비 제외 후)</span>
+              <span class="v" id="profitVal">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">본전 판매량</span>
+              <span class="v" id="breakeven">–</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1rem">
+          <h2 class="panel-title"><span class="step">₩</span> 정산 단계별 금액</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>미국 매출 비중과 원천징수를 반영한 순서</caption>
+              <thead>
+                <tr><th>단계</th><th class="num">금액</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>① 총 결제액 (할인 반영)</td><td class="num" id="rowGross">–</td></tr>
+                <tr><td>② 환불 차감</td><td class="num" id="rowRefund">–</td></tr>
+                <tr><td>③ 부가세 제외</td><td class="num" id="rowVat">–</td></tr>
+                <tr><td>④ 조정 매출</td><td class="num" id="rowNet">–</td></tr>
+                <tr><td>⑤ 스팀 수수료</td><td class="num" id="rowFee">–</td></tr>
+                <tr><td>⑥ 원천징수</td><td class="num" id="rowWh">–</td></tr>
+                <tfoot>
+                  <tr><td>개발자 몫 (USD)</td><td class="num" id="rowDev">–</td></tr>
+                </tfoot>
+              </tbody>
+            </table>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="k">개발자 몫 (원화)</span>
+              <span class="v" id="rowKrw">–</span>
+            </div>
+            <div class="stat">
+              <span class="k">등록비 (회수 전)</span>
+              <span class="v" id="rowFeeUsd">–</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title"><span class="step">!</span> 참고</h2>
+          <div id="steamNotes"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" data-copy-target="#steamCopy">결과 복사</button>
+        </div>
+        <pre id="steamCopy" class="sr-only" aria-hidden="true"></pre>
+      </aside>
+    </form>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">광고 영역 — AdSense 승인 후 코드 삽입</div>
+  </div>
+
+  <div class="wrap-narrow">
+    <section class="prose" aria-labelledby="detail2">
+      <h2 id="detail2">가격대별로 실제 얼마가 남나</h2>
+      <p>
+        아래 표는 이 계산기의 기본 가정(<strong>1,000장 · 평균 할인 15% · 환불 8% · 부가세 10% ·
+        수수료 30% · 미국 매출 35% · 원천징수 10% · 환율 1,344.4원</strong>)으로 계산한 값입니다.
+        같은 판매량이라도 가격이 오르면 남는 돈이 거의 비례해서 늘지만, 가격이 오르면 판매량이 줄어드는
+        트레이드오프가 있습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>정가</th>
+              <th class="num">유지 1장당</th>
+              <th class="num">1,000장 실수령</th>
+              <th class="num">10,000장 실수령</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>$4.99</td><td class="num">약 3,500원</td><td class="num">약 322만 원</td><td class="num">약 3,222만 원</td></tr>
+            <tr><td>$9.99</td><td class="num">약 7,010원</td><td class="num">약 645만 원</td><td class="num">약 6,450만 원</td></tr>
+            <tr><td>$14.99</td><td class="num">약 10,519원</td><td class="num">약 968만 원</td><td class="num">약 9,678만 원</td></tr>
+            <tr><td>$19.99</td><td class="num">약 14,028원</td><td class="num">약 1,291만 원</td><td class="num">약 1억 2,906만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny muted">
+        표 값은 계산 결과를 반올림한 참고치입니다. 실제 정산은 지역별 가격 차이, 환불 시점, 차지백,
+        환율 변동으로 1~2% 달라질 수 있습니다.
+      </p>
+
+      <h2>돈이 빠져나가는 순서 (스팀웍스 기준)</h2>
+      <ol>
+        <li><strong>할인</strong> — 판매량의 상당 부분이 세일 기간에 나갑니다. 정가 × 판매량으로 계산하면 실수령을 20% 이상 크게 잡습니다.</li>
+        <li><strong>환불</strong> — 구매 후 14일 이내, 플레이 2시간 미만이면 이유를 묻지 않고 환불됩니다. 할인 직후에 환불률이 오르는 경향이 있습니다.</li>
+        <li><strong>부가세</strong> — 스팀 표시가는 세금 포함가입니다. 정산 전에 세금이 빠지고, 그 나머지가 “조정 매출”이 됩니다.</li>
+        <li><strong>스팀 수수료</strong> — 게임 하나의 누적 조정 매출 $10M까지 30%, $10M~$50M 구간 25%, 그 이상 20%.</li>
+        <li><strong>원천징수</strong> — 미국에서 발생한 매출분에만 붙습니다. 한미 조약 적용 시 10%, 미적용 시 30%.</li>
+        <li><strong>등록비</strong> — Steam Direct $100은 게임당 1회, 조정 매출 $1,000을 넘긴 뒤 첫 정산에서 회수됩니다.</li>
+      </ol>
+
+      <h2>자주 틀리는 계산</h2>
+      <ul>
+        <li><strong>“$9.99 × 10,000 = 10만 달러니까 1억 3천만 원”</strong> — 세금·환불·수수료 전 금액입니다. 실제는 6,450만 원 수준입니다.</li>
+        <li><strong>“수수료 30%만 빼면 된다”</strong> — 그 앞에 부가세와 환불이 더 빠집니다. 차감률은 합계 43% 안팎이 됩니다.</li>
+        <li><strong>“미국 원천징수 30%가 전체에서 빠진다”</strong> — 미국 매출 비중에만 붙습니다. 미국 비중 35%면 전체의 3.5% 수준입니다.</li>
+        <li><strong>“판매량 = 유지 수량”</strong> — 환불 8%면 실제로 남는 판매는 92%입니다. 1장당 이익은 유지된 수량으로 나눠야 정확합니다.</li>
+        <li><strong>“정산 금액 = 내 소득”</strong> — 여기서 끝이 아닙니다. 개인 사업자·법인이라면 부가세 신고와 종합소득세가 따로 있습니다. 이 계산기는 세무 자문이 아닙니다.</li>
+      </ul>
+
+      <div class="note">
+        <strong>주의:</strong> 이 계산기는 Valve가 정산할 때의 순서를 단순화한 모델입니다.
+        실제 정산서는 지역별 가격·환율·차지백 때문에 1~2% 차이가 날 수 있고, 세금 처리는 개인 상황에 따라 다릅니다.
+        최종 판단은 Steamworks 정산 보고서와 세무사 확인을 기준으로 하세요.
+      </div>
+
+      <h2>본전 판매량은 이렇게 씁니다</h2>
+      <p>
+        1인 개발에서 가장 현실적인 질문은 “몇 장 팔면 본전인가”입니다. 예를 들어 개발비를 3,000만 원으로 넣으면,
+        $9.99·기본 가정에서 본전 판매량은 약 4,700장이 됩니다. 하루 12장씩 1년을 팔아야 하는 규모입니다.
+        반대로 개발비 0원(취미 개발)으로 두면 등록비 $100까지 포함해 21장이면 본전입니다.
+      </p>
+      <p>
+        어떤 장르가 이 숫자를 현실적으로 넘길 수 있는지는
+        <a href="../guides/steam-hit-genres.html">스팀 인기 장르 분석</a>에서 제작 난이도·경쟁·수익 상한으로 비교해 두었습니다.
+      </p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>환율은 어느 시점 값을 넣어야 하나요?</summary>
+          <p>정산 시점 환율이 적용됩니다. 기본값은 2026년 12월 15일 서울외환시장 15시 30분 기준가 1,344.4원입니다. 환율이 10원 오르면 1만 달러 정산액 기준 약 10만 원이 늘어납니다.</p>
+        </details>
+        <details>
+          <summary>부가세를 0으로 두면 어떻게 되나요?</summary>
+          <p>미국처럼 표시가에 부가세가 붙지 않는 지역만 판매한다고 가정한 계산이 됩니다. 실제로는 한국·EU·일본 등 대부분 지역에서 세금이 포함되므로 8~10%를 넣는 것이 현실적입니다.</p>
+        </details>
+        <details>
+          <summary>수수료 25% 구간은 언제 적용되나요?</summary>
+          <p>게임 하나의 누적 조정 매출이 $10M을 넘긴 뒤부터, 넘긴 부분에만 25%가 적용됩니다. 처음 $10M까지 소급되지 않습니다. 인디 게임 대부분은 30% 구간에 머뭅니다.</p>
+        </details>
+        <details>
+          <summary>원천징수를 0%로 할 수 있나요?</summary>
+          <p>조세 조약과 세금 인터뷰 결과에 따라 달라집니다. 한국 거주자는 한미 조약으로 저작권 로열티 10%가 일반적이며, 0%는 특수한 경우입니다. 임의로 0을 넣어 계산하면 실수령을 과대평가하게 됩니다.</p>
+        </details>
+        <details>
+          <summary>DLC나 사운드트랙 판매도 포함되나요?</summary>
+          <p>같은 앱의 DLC 매출은 수수료 구간 계산에 합산됩니다. 이 계산기는 본편만 다루니, DLC가 있으면 판매량을 합산해 넣거나 DLC를 따로 계산해 더하세요.</p>
+        </details>
+        <details>
+          <summary>세금 신고는 어떻게 하나요?</summary>
+          <p>스팀 정산금은 로열티 성격으로 분류됩니다. 국내에서는 사업소득 또는 기타소득으로 신고 대상이 될 수 있고, 부가세 과세 여부는 사업자 등록 형태에 따라 다릅니다. 이 사이트는 세무 조언을 제공하지 않으니 세무사와 확인하세요.</p>
+        </details>
+      </div>
+
+      <div class="next-card">
+        <p><strong>다음 단계:</strong> 가격과 장르를 정할 때는 장르별 수익 상한 비교표를 먼저 보세요.</p>
+        <a class="btn btn-sm" href="../guides/steam-hit-genres.html">스팀 인기 장르 분석 →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">G</span> 게임덱</a>
+        <p>메이플·스팀 인디까지, 감이 아니라 숫자로 판단하는 게임 생활 도구.</p>
+      </div>
+      <div class="footer-col">
+        <h3>도구</h3>
+        <ul>
+          <li><a href="maple-drop-meso.html">메이플 재획 계산기</a></li>
+          <li><a href="steam-indie-roi.html">스팀 수익 계산기</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보 처리방침</a></li>
+          <li><a href="../contact.html">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 게임덱.</span>
+      <span>Steam·Valve는 Valve Corporation의 상표이며, 이 사이트는 비공식 계산 도구입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js" defer></script>
+<script src="../assets/steam-calc.js" defer></script>
+</body>
+</html>
