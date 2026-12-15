@@ -10,4 +10,4 @@
 - `/` — 메인
 - `/tools/maple-drop-meso.html` — 메이플 드롭·메소 계산기
 - `/tools/steam-indie-roi.html` — 스팀 인디게임 수익 계산기
-- `/guides/…` — 챌린저스 월드 시즌5, 비숍 사냥, 스팀 인기 장르 분석
+- `/guides/…` — 챌린저스 월드 시즌5, 챌섭 드메템 5부위 세팅, 스팀 인기 장르 분석
