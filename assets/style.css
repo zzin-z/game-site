@@ -538,6 +538,16 @@ hr {
   margin-bottom: 1rem;
 }
 
+.card-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  margin-bottom: 0.9rem;
+}
+
 .card-foot {
   margin-top: auto;
   display: flex;
@@ -1058,6 +1068,20 @@ tfoot td {
   margin: 0.7rem 0 0.6rem;
 }
 
+.article-cover {
+  margin: 1.4rem 0 0.2rem;
+  max-width: 860px;
+}
+
+.article-cover img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--card);
+}
+
 .article-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1253,18 +1277,6 @@ tfoot td {
   margin: 0.6rem 0 0;
 }
 
-/* 광고 자리 (AdSense 승인 후 코드 삽입) */
-.ad-slot {
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  padding: 1rem;
-  text-align: center;
-  color: var(--muted-2);
-  font-size: 0.78rem;
-  background: rgba(148, 163, 184, 0.04);
-  margin: 1.6rem 0;
-}
-
 /* 관련 글 / 다음 도구 */
 .next-card {
   display: flex;
@@ -1440,7 +1452,6 @@ tfoot td {
 @media print {
   .site-header,
   .site-footer,
-  .ad-slot,
   .btn-row {
     display: none;
   }

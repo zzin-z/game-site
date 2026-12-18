@@ -6,8 +6,9 @@
 <title>페이지를 찾을 수 없습니다 (404) — 게임덱</title>
 <meta name="description" content="요청한 페이지가 없습니다. 게임덱의 계산기와 공략으로 이동하세요.">
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CB26GR7QTR"></script>
 <script>
@@ -18,9 +19,11 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/index.html">
       <span class="brand-mark" aria-hidden="true">G</span>
       게임덱
       <span class="brand-sub">게임 계산기·공략 허브</span>
@@ -28,11 +31,12 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ 메뉴</button>
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <ul>
-        <li><a href="index.html">홈</a></li>
-        <li><a href="tools/maple-drop-meso.html">메이플 재획 계산기</a></li>
-        <li><a href="tools/steam-indie-roi.html">스팀 수익 계산기</a></li>
-        <li><a href="recommend/index.html">게임 추천</a></li>
-        <li><a href="guides/index.html">공략</a></li>
+        <li><a href="/index.html">홈</a></li>
+        <li><a href="/tools/maple-drop-meso.html">메이플 재획 계산기</a></li>
+        <li><a href="/tools/steam-indie-roi.html">스팀 수익 계산기</a></li>
+        <li><a href="/recommend/index.html">게임 추천</a></li>
+        <li><a href="/guides/index.html">공략</a></li>
+        <li><a href="/about.html">소개</a></li>
       </ul>
     </nav>
   </div>
@@ -44,9 +48,34 @@
     <h1>페이지를 찾을 수 없습니다</h1>
     <p class="hero-lead">주소가 바뀌었거나 삭제된 페이지입니다. 아래에서 원하는 도구로 이동하세요.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="index.html">홈으로</a>
-      <a class="btn btn-ghost" href="tools/maple-drop-meso.html">메이플 재획 계산기</a>
-      <a class="btn btn-ghost" href="tools/steam-indie-roi.html">스팀 수익 계산기</a>
+      <a class="btn btn-primary" href="/index.html">홈으로</a>
+      <a class="btn btn-ghost" href="/tools/maple-drop-meso.html">메이플 재획 계산기</a>
+      <a class="btn btn-ghost" href="/tools/steam-indie-roi.html">스팀 수익 계산기</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="links-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="links-title">바로 가기</h2>
+          <p>자주 찾는 공략과 도구를 모았습니다.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <a class="card card-link" href="/guides/index.html">
+          <span class="badge">공략</span>
+          <h3 class="mt-1">공략 · 소식 모음</h3>
+          <p>메이플 챌린저스 시즌5 공략부터 스팀 인디 개발 분석까지, 확인 날짜를 표시한 전체 글 목록입니다.</p>
+          <div class="card-foot"><span>전체 글 보기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+        <a class="card card-link" href="/recommend/index.html">
+          <span class="badge violet">추천</span>
+          <h3 class="mt-1">게임 추천</h3>
+          <p>혼자 하기·저사양·2~4인 협동·로그라이트·전략 4개 축으로 스팀 게임을 비교했습니다.</p>
+          <div class="card-foot"><span>추천 목록 보기</span><span class="arrow" aria-hidden="true">→</span></div>
+        </a>
+      </div>
     </div>
   </section>
 </main>
@@ -60,6 +89,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js" defer></script>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>
