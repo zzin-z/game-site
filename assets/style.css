@@ -538,6 +538,10 @@ hr {
   margin-bottom: 1rem;
 }
 
+.card-link .badge {
+  align-self: flex-start;
+}
+
 .card-thumb {
   width: 100%;
   height: auto;
